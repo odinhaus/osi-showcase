@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Operational State Intelligence | Bill Blondin</title><meta name="description" content="A repeatable methodology for recovering the hidden conditions that govern operational systems, illustrated with a synthetic onboarding process.">
+<style>
+:root{--paper:#f6f7f3;--white:#fff;--ink:#20322e;--muted:#63736b;--line:#d9e0d8;--teal:#286b5d;--teal-dark:#184c42;--pale:#e6efe8;--amber:#996e32;--warn:#9b503c;--blue:#547a91;--soft:#ecf0eb;--shadow:0 1px 4px #20302009}*{box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--paper);margin:0;color:var(--ink);font:15px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--teal-dark);text-underline-offset:3px}a:hover{color:#14382f}button,select,input{font:inherit;color:inherit}button,select{border:1px solid var(--line);background:white;border-radius:5px;padding:8px 11px}button{cursor:pointer}button:hover{background:var(--pale)}input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 0}input[type=checkbox]{accent-color:var(--teal);width:17px;height:17px}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:4px}header,.wrap{max-width:1110px;margin:auto;padding:0 24px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px}.top a{text-decoration:none;font-weight:650}.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center;padding:55px 0 39px}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5.2vw,61px);line-height:1.1;letter-spacing:-.043em;max-width:760px}h2{font-size:clamp(26px,3.2vw,35px);letter-spacing:-.026em;line-height:1.22;margin:0 0 13px}h3{font-size:18px;line-height:1.35;letter-spacing:-.018em}p+p{margin-top:12px}.eyebrow{font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:720;color:var(--teal);margin-bottom:12px}.lede{font-size:18px;line-height:1.6;color:var(--muted);margin:20px 0}.hero-label{font-size:13px;color:var(--muted)}.hero-card{background:#213e37;border-radius:9px;padding:22px;color:#e1ebe3;box-shadow:var(--shadow)}.hero-card h3{color:#e1ebe3}.hero-card .eyebrow{color:#a7cbb6}.shadow-lines{display:flex;flex-direction:column;gap:9px;margin:17px 0}.shadow-row{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;font-size:12px}.shadow-row span{color:#afc7ba}.barparts{height:26px;display:flex;border-radius:3px;overflow:hidden;gap:2px;background:#426056}.barparts i{height:100%;display:block}.hero-card p{font-size:12px;color:#b9d1c1}.legend,.mini-legend{display:flex;flex-wrap:wrap;gap:7px 15px;align-items:center;font-size:12px;color:var(--muted);margin:10px 0}.hero-card .legend{color:#c8d8cc}.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:baseline}.nav{display:flex;gap:9px 22px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;font-size:13px}.nav a{text-decoration:none;font-weight:590;color:var(--muted)}.nav a:hover{color:var(--teal);text-decoration:underline}section{padding:46px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}.section-lead{font-size:17px;color:var(--muted);max-width:900px;margin:0 0 22px;line-height:1.65}.article{max-width:850px;margin-bottom:22px}.article p{margin-bottom:14px}.dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:20px;box-shadow:var(--shadow)}.card h3{margin-bottom:9px}.card p{color:var(--muted);font-size:14px}.note{background:var(--pale);border-left:3px solid var(--teal);padding:14px 18px;margin:22px 0 0;font-size:14px}.note.warning{background:#f5eee1;border-color:var(--amber)}.method{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:26px;padding:24px 0;border-bottom:1px solid var(--line)}.method:last-of-type{border-bottom:0}.method h3{font-size:20px;margin-bottom:9px}.method aside{border-left:2px solid var(--line);padding-left:16px;color:var(--muted);font-size:13px;align-self:start}.method aside strong{display:block;color:var(--ink);margin-bottom:5px}.method p{margin-bottom:8px}.formula{background:var(--soft);border-radius:5px;padding:10px 12px;color:var(--teal-dark);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow:auto;font-size:13px;margin:12px 0}.lab{border:1px solid var(--line);border-radius:9px;background:white;box-shadow:var(--shadow);overflow:hidden;margin:23px 0 0}.lab-head{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.lab-head p{font-size:13px;color:var(--muted);margin-top:5px}.pill{border:1px solid #c6ddcd;background:#edf4ef;color:var(--teal-dark);border-radius:999px;white-space:nowrap;font-size:12px;padding:3px 9px}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;background:var(--soft);padding:18px 22px;align-items:center;border-bottom:1px solid var(--line)}.field label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;font-weight:650;line-height:1.35}.field output{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--teal-dark)}.field select{width:100%;margin-top:7px}.checkbox{display:flex;gap:9px;align-items:center;font-size:13px;font-weight:620}.body{padding:22px}.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:23px;align-items:start}.lab-grid>div{min-width:0}.figure-title{font-size:13px;font-weight:680;margin-bottom:3px}.caption{font-size:12px;color:var(--muted);line-height:1.55;margin-top:7px}.panel{border:1px solid var(--line);border-radius:7px;padding:14px;background:#fbfcfa}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.stat{background:#f0f4ef;padding:14px 15px}.stat span{font-size:12px;color:var(--muted);display:block}.stat strong{font-size:22px;color:var(--teal-dark);font-variant-numeric:tabular-nums;line-height:1.3;display:block;margin:6px 0}.stat small{display:block;font-size:11px;color:var(--muted);line-height:1.4}.countbar{display:flex;height:29px;border-radius:4px;overflow:hidden;margin:7px 0 3px;background:#e9ede8;gap:1px}.countbar i{height:100%;display:block}.counts{display:grid;grid-template-columns:1fr auto;row-gap:5px;column-gap:8px;font-size:13px;margin:9px 0;color:var(--muted)}.counts strong{font-variant-numeric:tabular-nums;font-weight:650;color:var(--ink)}.state-chip{display:inline-block;border-radius:4px;padding:3px 8px;font-size:12px;font-weight:650;white-space:normal}.case-card{padding:16px;border:1px solid var(--line);border-radius:7px;background:#f8faf6}.case-display{font-size:23px;font-weight:700;color:var(--teal-dark);line-height:1.3;margin:7px 0}.branch{display:grid;grid-template-columns:minmax(100px,1fr) auto;gap:5px 12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}.branch:last-child{border-bottom:0}.branch p{grid-column:1/-1;font-size:12px;color:var(--muted)}.branch b{font-size:13px}.scroll{overflow:auto;border:1px solid var(--line);border-radius:6px;margin-top:9px}.scroll table{width:100%;border-collapse:collapse;font-size:12px;min-width:530px}th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}th{background:var(--soft);font-weight:670;color:var(--muted);position:sticky;top:0;z-index:1}tr:last-child td{border-bottom:0}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}.event-scroll{max-height:320px}.event-scroll table{min-width:0;table-layout:fixed}.event-scroll th:nth-child(1),.event-scroll th:nth-child(2){width:14%}.event-scroll th:nth-child(3){width:24%}.event-scroll th:nth-child(4){width:48%}.event-scroll td{white-space:normal}.event-scroll .late{color:var(--amber)}.timeline{display:grid;grid-template-columns:repeat(49,minmax(0,1fr));height:26px;gap:1px;margin:10px 0 4px;background:#f4f6f3;border-radius:3px;overflow:hidden}.timeline span{height:100%;display:block}.t-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}.timeline-row{margin:11px 0}.timeline-row b{font-size:12px}.lab-note{border-top:1px solid var(--line);padding:15px 22px;color:var(--muted);font-size:12px;background:#f9faf7}.divider{border-top:1px solid var(--line);margin:23px 0}.cluster-flex{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:9px}.cluster-flex select{font-size:13px}.cluster-table th,.cluster-table td{white-space:nowrap}.cluster-table td:nth-child(1){color:var(--teal-dark);font-weight:670}.cluster-table td[data-level]{background:color-mix(in srgb,#78ab91 calc(var(--level)*45%),white)}.cluster-key{font-size:12px;color:var(--muted);margin-top:8px}.evidence-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.metrics-table{min-width:420px!important}.metrics-table td:nth-child(3){font-weight:710;color:var(--teal-dark)}.cmp-row{margin:14px 0}.cmp-row .caption{margin:4px 0 6px}.cmp-bar{height:19px;border-radius:3px;background:var(--soft);overflow:hidden;margin:4px 0}.cmp-bar i{height:100%;display:block;min-width:0}.cmp-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.chart{background:#f7f9f6;border:1px solid var(--line);border-radius:6px;padding:12px}.code{background:#203b35;color:#e1ece4;font-size:12px;padding:16px;border-radius:6px;overflow:auto;white-space:pre;line-height:1.65;max-height:430px}.disclosure{padding:16px;border:1px solid var(--line);border-radius:7px;background:#fff;margin-top:19px}.disclosure summary{cursor:pointer;font-weight:670;color:var(--teal-dark)}.disclosure p{font-size:14px;margin-top:11px}.closing{background:#213e37;color:#edf3ee;border-radius:9px;padding:30px;margin:34px 0}.closing .eyebrow{color:#abd0b8}.closing p{color:#d1dfd5;max-width:780px}.closing h2{max-width:800px}.footer{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 0 35px}ul{padding-left:21px;margin:8px 0}li{margin-bottom:5px}.muted{color:var(--muted)}.hide{display:none!important}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:25px;padding-top:35px}.method,.lab-grid,.evidence-grid{grid-template-columns:1fr;gap:15px}.method aside{padding-left:12px}.tri{grid-template-columns:1fr}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-card{max-width:600px}.lab-head{flex-direction:column;gap:8px}.stats{grid-template-columns:1fr 1fr}.lab-grid>div{min-width:0}}@media(max-width:500px){.event-scroll table{min-width:480px}header,.wrap{padding:0 16px}.top{font-size:11px}.hero{padding:32px 0 28px}.hero-card{padding:17px}.dual,.controls{grid-template-columns:1fr}.card{padding:17px}.lab-head,.body,.controls{padding:15px}.stats{grid-template-columns:1fr}.lab-note{padding:12px 15px}.section-lead{font-size:16px}section{padding:32px 0}.closing{padding:23px}.shadow-row{grid-template-columns:80px 1fr}.timeline{gap:0}.branch{grid-template-columns:1fr}.branch p{grid-column:1}.countbar{height:25px}h2{font-size:27px}}
+.discovery-controls{grid-template-columns:1fr 1fr}@media(max-width:500px){.discovery-controls{grid-template-columns:1fr}}
+
+.discover-method{padding:18px 0}.example-lab h3{margin-bottom:7px}.example-lab .body>h3{margin-top:6px}.evidence-example table{min-width:760px;table-layout:fixed}.evidence-example th:nth-child(1){width:6%}.evidence-example th:nth-child(2){width:38%}.evidence-example th:nth-child(3),.evidence-example th:nth-child(4),.evidence-example th:nth-child(5){width:15%}.evidence-example th:nth-child(6){width:11%}.evidence-example td{padding:11px 10px;vertical-align:middle}.evidence-example .e-progress{background:#e3efe5;color:#285f4d;font-weight:650}.evidence-example .e-wait{background:#f8eed8;color:#825b24;font-weight:650}.evidence-example .e-admin{background:#f3e5df;color:#884a39;font-weight:650}
+.example-timeline{margin:17px 0 10px;overflow-x:auto;border:1px solid var(--line);border-radius:7px;padding:12px;background:#fbfcfa}.worked-row{display:grid;grid-template-columns:105px minmax(0,1fr);align-items:center;gap:10px;margin:8px 0;min-width:400px;font-size:12px}.worked-row>span{color:var(--muted)}.worked-days,.worked-track{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;min-width:0}.worked-days span{text-align:center;font-weight:650;color:var(--muted)}.worked-track{min-height:31px}.worked-episode{border:1px solid;border-radius:4px;padding:5px 2px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:680;white-space:nowrap;overflow:hidden}.interval-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.interval-notes article{border:1px solid var(--line);border-radius:6px;padding:12px;background:#f8f9f5}.interval-notes p{font-size:13px;color:var(--muted);margin-top:5px}.recurring-profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}.profile-card{padding:15px;border:1px solid var(--line);border-top:4px solid;border-radius:6px;background:#fbfcfa}.profile-card h3{font-size:17px}.profile-count{font-weight:670;font-size:14px;color:var(--teal-dark)}.profile-card p:not(.profile-count):not(.caption){font-size:13px}.example-lab .mini-legend{margin:14px 0}
+@media(max-width:800px){.recurring-profiles,.interval-notes{grid-template-columns:1fr}.worked-row{grid-template-columns:80px minmax(0,1fr);min-width:390px}.worked-episode{font-size:11px}.evidence-example table{min-width:700px}}
+@media(max-width:500px){
+.evidence-example{overflow:visible;border:0}.evidence-example table{display:block;width:100%;min-width:0}.evidence-example thead{display:none}.evidence-example tbody{display:block}.evidence-example tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;border:1px solid var(--line);background:#fbfcfa;border-radius:6px;padding:10px;margin:8px 0}.evidence-example td{display:block;min-width:0;padding:5px 7px;border:0;border-radius:4px;text-align:left!important;background:#f0f3ee;font-size:12px}.evidence-example td:nth-child(1),.evidence-example td:nth-child(2){grid-column:1/-1;background:transparent;padding:1px 0}.evidence-example td:nth-child(1){font-weight:700;color:var(--teal-dark)}.evidence-example td:nth-child(1)::before{content:"Day "}.evidence-example td:nth-child(2){font-size:13px;line-height:1.45;padding-bottom:5px}.evidence-example td:nth-child(n+3)::before{display:block;color:var(--muted);font-size:10px;font-weight:500;line-height:1.35}.evidence-example td:nth-child(3)::before{content:"Work moved forward"}.evidence-example td:nth-child(4)::before{content:"Waiting for reply"}.evidence-example td:nth-child(5)::before{content:"Calls or updates"}.evidence-example td:nth-child(6)::before{content:"Days since progress"}.evidence-example td.e-progress{background:#e3efe5}.evidence-example td.e-wait{background:#f8eed8}.evidence-example td.e-admin{background:#f3e5df}.example-timeline{padding:8px}.worked-row{min-width:0;grid-template-columns:64px minmax(0,1fr);gap:5px;font-size:10px}.worked-episode{padding:4px 1px;font-size:10px}.worked-days,.worked-track{gap:1px}
+}
+
+.scenario-controls{background:var(--soft);padding:17px 22px 14px;border-bottom:1px solid var(--line)}
+.scenario-settings-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:13px}
+.scenario-settings-head h4{font-size:15px;line-height:1.4;margin:0}
+.scenario-settings-head p,.scenario-fixed{font-size:12px;color:var(--muted);margin-top:4px}
+.scenario-settings-head button{font-size:12px;white-space:nowrap}
+.scenario-controls .controls{padding:0;background:transparent;border:0;align-items:stretch;gap:12px}
+.scenario-controls .field{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-width:0}
+.scenario-values{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.scenario-values>div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.scenario-values span{font-size:11px;line-height:1.35;color:var(--muted)}
+.scenario-values strong,.scenario-values output{font-variant-numeric:tabular-nums;font-size:21px;font-weight:700;line-height:1.25}
+.scenario-values .your-setting{text-align:right}
+.scenario-values .your-setting span{color:var(--teal-dark)}
+.scenario-fixed{margin-top:10px}
+@media(max-width:500px){.scenario-controls{padding:15px}.scenario-settings-head{align-items:flex-start;flex-direction:column;gap:9px}.scenario-controls .controls{gap:8px}}
+
+.outcome-hero .hero-outcome{border-top:1px solid #537267;padding:15px 0 13px}
+.outcome-hero .hero-outcome:first-of-type{margin-top:15px}
+.hero-outcome>span{color:#b9d1c1;font-size:12px;display:block}
+.hero-outcome>strong{display:block;font-size:clamp(28px,3.5vw,40px);letter-spacing:-.04em;line-height:1.24;font-weight:670;font-variant-numeric:tabular-nums;color:#f2f6ee;margin:4px 0}
+.hero-outcome>strong small{font-size:17px;letter-spacing:0;font-weight:500;color:#b9d1c1}
+.outcome-hero .outcome-foot{border-top:1px solid #537267;padding-top:12px;font-size:11px}
+.outcome-compare{display:flex;align-items:center;gap:16px;margin:15px 0 12px;flex-wrap:wrap}
+.outcome-compare>div{display:flex;flex-direction:column;gap:3px}
+.outcome-compare>div span{font-size:12px;color:var(--muted)}
+.outcome-compare strong{font-size:clamp(23px,3.3vw,33px);letter-spacing:-.035em;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--teal-dark)}
+.outcome-to{font-size:14px;color:var(--muted);padding-top:17px}
+.method-tools{margin-bottom:16px}
+</style>
+</head>
+<body>
+<header><div class="top"><a href="https://github.com/odinhaus">Bill Blondin</a><span>Business Strategy &amp; Operational Intelligence</span></div>
+<div class="hero"><div><p class="eyebrow">Operational State Intelligence · OSI</p><h1>If everyone is busy, why isn't the work moving?</h1><p class="lede">A healthcare business was hiring more people to solve its patient services problem. My advice to the CEO was that hiring more people was making the problem worse.</p><p class="hero-label">An operational consulting case study: diagnose the problem, lead the change, measure the business result.</p></div>
+<div class="hero-card outcome-hero"><p class="eyebrow">First month after implementation</p><h3>Reported business results</h3><div class="hero-outcome"><span>Turnaround time</span><strong>30+ to ~15 <small>days</small></strong><p>Roughly half the time</p></div><div class="hero-outcome"><span>Monthly revenue</span><strong>~$3M <small>higher</small></strong><p>Highest single month in the company's history</p></div><p class="outcome-foot">The company was also going through an EMR conversion. Figures are approximate, not simulation results.</p></div></div>
+<nav class="nav" aria-label="Sections"><a href="#problem">The business problem</a><a href="#method">The methodology</a><a href="#discovery">Discovering latent states</a><a href="#intervention">Leading the change</a><a href="#results">Business results</a><a href="#governance">Putting it to work</a></nav>
+</header>
+<main class="wrap">
+<section id="problem"><p class="eyebrow">The business problem</p><h2>Was the business really short-staffed?</h2>
+<p class="section-lead">I was working as an operational consultant for a healthcare organization. Its patient services group was struggling in two areas: getting new patients started on care and keeping existing patients in care.</p>
+<div class="article"><p>The same internal departments supported both areas. Each process involved several teams, both inside and outside the company. No one department controlled the entire patient experience.</p><p>Staff told management that they did not have enough people to keep up with demand. The CEO was hiring more people to fix the problem. I challenged that approach. My advice was that adding people to a poorly managed process was making the problem worse, not better.</p><p>In this business, turnaround time was directly tied to revenue. The faster the company could get new patients started on care and keep existing patients in care, the sooner it could earn revenue. Work sitting in a queue was not just an operational problem. It was a business problem.</p><p>We knew work was taking too long. What I needed to find out was <em>where the time went.</em> Were staff overwhelmed with work, or was work sitting untouched? Were they waiting on someone else? The answer would tell us what to change.</p></div>
+<div class="article" style="margin-top:24px"><h3>Why another report would not solve the problem.</h3><p>Traditional business intelligence (BI) is great at answering questions like how many referrals are open, how old they are and how many were completed. But we needed to know <em>why</em> they were still open.</p><p>Much of the answer was not in a field that could be placed on a report. It was in the words people used to describe their work: Microsoft Teams messages, emails, electronic medical record (EMR) notes and faxes. Even if we brought all those records together, we would still need to understand what they meant and how they related to each other.</p></div>
+<div class="dual"><article class="card"><h3>One referral. Four systems.</h3><p>Imagine a referral marked Active for three days. Here is what a status report would miss:</p><p><strong>Day 1 · Teams:</strong> “Still waiting for a signed order.”<br><strong>Day 2 · Email:</strong> “The doctor's office will send it tomorrow.”<br><strong>Day 3 · Fax:</strong> A signed order arrives.<br><strong>EMR:</strong> The referral still shows Active.</p></article><article class="card"><h3>What management needs to know</h3><p>These records suggest that the case was waiting for information, not for someone to do more work. Once the order arrived, it may have been ready for the next step. The status never changed.</p><p>We would still need to check that the order was for this patient and met the requirements. The messages are clues, not proof.</p></article></div>
+<div class="article" style="margin-top:20px"><p>AI can help us read those words, connect the clues and build a history of what happened. We can then use mathematics to find patterns in that history. Once we understand those hidden states, ordinary BI tools can help us track them.</p><p><strong>We did not need another report on the data we already had. We needed to discover information that was never recorded as a reportable field in the first place.</strong></p></div>
+<div class="note"><strong>About this case study:</strong> The business problem, findings, management changes and approximate business results are from the engagement as described here. The company is not named. The worked examples, model settings and simulation results are made up to explain the methodology. No patient records or actual probability estimates are shown.</div></section>
+
+<section id="method"><p class="eyebrow">The tools I brought to the problem</p><h2>Find out what is really happening.</h2><p class="section-lead">To understand the operation, I used a methodology I developed called Operational State Intelligence (OSI). It is a way to discover <strong>latent states</strong>: what is happening beneath the surface, even when the software has no field that describes it.</p>
+<div class="tri method-tools"><article class="card"><h3>AI and language</h3><p>Turn the words people use in notes and messages into evidence about what was happening.</p></article><article class="card"><h3>Time and patterns</h3><p>Put the evidence in order and find recurring periods when work moves, waits or stops.</p></article><article class="card"><h3>Probability and prediction</h3><p>Use those patterns to estimate how late work is likely to finish and where management needs to act.</p></article></div><p class="section-lead" style="margin-top:19px">Here is the repeatable approach, using simple examples to explain it rather than exposing the company's data or the actual models.</p>
+<div class="method"><div><h3>Start with the business question.</h3><p>First, decide what success looks like. Do we want to onboard patients faster, serve more customers or reduce failures? Map the people, teams and steps involved. Find out what records exist and what information is missing.</p><p>Agree on what counts as progress, what must happen before work can move forward, and what we need to measure. Do not assume we already know the answer.</p></div><aside><strong>What we keep</strong>The business goal, map of the process, list of records, and definitions of success.</aside></div>
+<div class="method"><div><h3>Put the evidence in time order.</h3><p>Bring together records from different systems. Keep track of who did what, when it happened, when it was recorded, and where the information came from. A phone call, a handoff and a document receipt are different events.</p><p>Look at the evidence available at each point in time. If a document was received on Friday but recorded on Monday, we cannot assume the system knew about it on Friday. When we test a prediction, we must not let the model see what happens next.</p></div><aside><strong>What we keep</strong>The source records, time rules, and links back to the original evidence.</aside></div>
+<div class="method"><div><h3>Read between the lines.</h3><p>A note may say that someone made a call, not that the case moved forward. A work item marked Active may be sitting still because a document is missing. By combining different records, we can uncover facts or likely conditions that no single record explains.</p><p>AI can help read notes and turn them into information we can measure. We still need to check its work and keep the evidence behind each finding. If we do not know something, we must say so. Unknown does not mean no.</p></div><aside><strong>What we keep</strong>The measurements, how we derived them, the source evidence and any uncertainties.</aside></div>
+<div class="method"><div><h3>Find the hidden patterns.</h3><p>Look for changes in how work behaves over time. For example, a case may move forward for two days, spend four days waiting, then move forward again. Compare those periods with other cases. If the same pattern keeps appearing, it may reveal a hidden state.</p><p>We use mathematics to find patterns, but the computer does not get to decide what they mean without evidence. Check whether the pattern holds up on new data and whether people who know the operation recognize it. Some systems may not have neat, separate states at all.</p></div><aside><strong>What we keep</strong>The detected patterns, their supporting evidence, the model and its validation checks.</aside></div>
+<div class="method"><div><h3>Find out how work moves.</h3><p>Measure how long work stays in each state, what happens before it moves to another state and whether it gets stuck again. Find out which team or step is holding up the next one. Two cases may finish in the same amount of time for very different reasons.</p><p>These patterns may help us spot delays early or predict when a case is likely to finish. Test those predictions on new cases and account for work that is not finished yet.</p></div><aside><strong>What we keep</strong>The timing of each state, paths through the process and tests of our predictions.</aside></div>
+<div class="method"><div><h3>Fix the problem. Measure the result.</h3><p>Once we have a better idea of where work gets stuck, we can test a fix. For example, collect missing information earlier, improve handoffs or assign staff where they are needed. Estimate the benefit, then measure what happens. Did work move faster? Did quality suffer? Did we simply move the bottleneck somewhere else?</p><p>Use the new results to improve our understanding of the operation. Repeat the process as the business changes.</p></div><aside><strong>What we keep</strong>The proposed fix, its expected costs and benefits, and the results of the test.</aside></div>
+<div class="note"><strong>Why the method is repeatable:</strong> We keep the inputs, rules and model. Someone else can check our work and repeat the analysis. The same method can be used elsewhere, even when the actual states are different.</div><details class="disclosure"><summary>Technical notes: evidence and time</summary><p>At time t, admit only evidence that both occurred and was recorded by that time.</p><div class="formula">E(t) = { evidence e : event_time(e) ≤ t and record_time(e) ≤ t }</div><p>Represent each snapshot with measured features, inferred attributes, validity masks and context. Record definitions, evidence provenance, and model versions.</p><div class="formula">x(t) = [ observed measurements, inferred attributes, evidence masks, context ]</div></details></section>
+
+<section id="discovery"><p class="eyebrow">Discovering latent states</p><h2>The real story is hidden in the way work moves.</h2>
+<p class="section-lead">We are not trying to sort records into neat groups. We want to see what happens to work over time, where it gets stuck, and whether the same problem happens again and again.</p>
+<div class="article"><p>Imagine a referral that was marked Active for eight days. Did someone work on it for eight days? Or were some of those days spent waiting? And did other referrals get stuck for the same reason?</p><p>OSI follows the evidence. First, we find when the behavior changes. Then we look for the same pattern in other cases. Finally, we test what that pattern means.</p></div>
+<div class="method discover-method"><div><h3>1. Follow the trail.</h3><p>Read the records in time order. A request for a document tells us that something is missing. A later response may resolve it. A note saying someone called again is not necessarily a sign of progress.</p><p>In a real business, clues may come from many places: emails, calls, documents, notes or changes in who owns the work. We need to keep the evidence behind each clue, and note what we are not sure about.</p></div><aside><strong>What matters</strong>Start with what happened, not what we think the problem is.</aside></div>
+<div class="method discover-method"><div><h3>2. Find when the pattern changes.</h3><p>Combine several clues for each day or hour. Look for a clear change in the pattern. Work may be moving forward one day and waiting the next. We want to identify the period of waiting, not just the one event that started it.</p><p>There are mathematical tools for finding where patterns change over time. One is called change-point detection. It helps split a history into periods of similar behavior without treating every new record as a new state. We test whether those periods still appear when we change how we measure the data.</p></div><aside><strong>What matters</strong>An event happens at a point in time. A state lasts for a period of time.</aside></div>
+<div class="method discover-method"><div><h3>3. Look for the same pattern elsewhere.</h3><p>Compare those periods across cases. Does the same combination of clues show up in other referrals? It may occur at different times or in different parts of the process. Sometimes there are distinct states; sometimes the changes are gradual.</p><p>Once we find a recurring pattern, we ask what it means. Clustering can help find it, but that is only a tool. The goal is to understand what the business was doing, how long it spent in that condition, and how it moved out of it.</p></div><aside><strong>What matters</strong>Give a pattern a name only when the evidence supports that name.</aside></div>
+<div class="method discover-method"><div><h3>4. Check that the pattern is real and useful.</h3><p>Look for the same pattern in new cases. Check it with the people who know the work. Does spending more time in that state predict a delay? Does it help explain a missed target better than the existing reports? Test other ways to model the evidence.</p><p>A pattern can help us decide what to investigate or change. It does not, by itself, prove why a delay happened.</p></div><aside><strong>What matters</strong>Check the findings before acting on them. Then measure what actually changes.</aside></div>
+<div class="lab example-lab" id="discoveryLab">
+ <div class="lab-head"><div><h3>Four referrals. Same eight days. Different problems.</h3><p>Each made-up referral is marked Active for eight days and is ready on day nine. The usual report would make them look alike.</p></div><span class="pill">Synthetic evidence</span></div>
+ <div class="body">
+  <h3>Start with the records</h3><p class="caption">Look at the first referral. Its status never changes during these eight days. But the records tell us much more.</p>
+  <div class="scroll evidence-example"><table><thead><tr><th>Day</th><th>What the system recorded</th><th>Did work move forward?</th><th>Waiting for a response?</th><th>Calls or updates only?</th><th>Days since progress</th></tr></thead><tbody id="workedRecords"></tbody></table></div>
+  <p class="caption">The last four columns come from the daily records. A request stays open until a matching response is recorded. Calls and status updates are not counted as progress unless they move the case closer to being ready. We assume these example records are available by the end of each day.</p>
+  <div class="divider"></div>
+  <h3>Find when the behavior changes</h3><p class="caption">The computer uses all four clues together to find when the pattern changes. It calculates these three periods; we did not draw the boundaries by hand.</p>
+  <div id="workedTimeline" class="example-timeline"></div>
+  <div id="workedIntervals" class="interval-notes"></div>
+  <p class="caption">This example looks back at eight days of records. In a live process, we might need more evidence before we know that a change has happened.</p>
+  <div class="divider"></div>
+  <h3>Find the same patterns in other cases</h3><p class="caption">Now run the same calculation on three more referrals. The matching colors show the periods with similar behavior. Some cases wait for information. Others have activity but make no progress.</p>
+  <div id="recurringTimeline" class="example-timeline"></div>
+  <div class="mini-legend" id="workedLegend"></div>
+  <div id="recurringProfiles" class="recurring-profiles"></div>
+  <div class="note" id="workedInsight">—</div>
+  <p class="caption">These examples were made up to contain repeated patterns. They show how the method works, not what happened at a real company. The names are possible explanations, not proven causes.</p>
+  <details class="disclosure"><summary>Want to see the math and data?</summary>
+   <p>The synthetic records contain day, event description, whether that event materially changes readiness, whether it creates or resolves a matching request, and whether it is administrative activity. In an actual system those semantic event attributes would be established through domain-specific evidence extraction and validation. No patient identifier or employer records are used.</p>
+   <pre class="code" id="workedAlgorithm"></pre>
+   <p>Download the synthetic records, derived daily measurements, computed episode boundaries, and candidate episode profiles.</p><button type="button" id="exportWorked">Download worked-example JSON</button>
+  </details>
+ </div>
+ <p class="lab-note">A real analysis must check that the measures and patterns hold up on new data. The system may have different states from those in this example.</p>
+</div>
+<div class="article" style="margin-top:24px"><h3>What can management do with this?</h3><p>With a useful model, we can measure how long cases spend in each state. We can see when they move forward, go backward or get stuck. We can also look across teams to find what is holding up the whole process.</p><p>Do cases that spend a long time waiting tend to miss a target? Does a change in the pattern tell us a case is about to move forward? Can we reduce the time spent in a problem state? Now we have a way to test a fix.</p></div>
+<div class="article" style="margin-top:24px"><h3>What I found in the operation</h3><p>Missing information was a trigger, not the main reason for the long delays. The bigger problem was how work was managed once it arrived in a team's queue.</p><p>When a referral reached a new team with any deficiency, even a small one, it almost always sat untouched for at least <strong>14 days.</strong> Often it sat longer. In some cases, it sat for months.</p><p>The problem was not just the time it took to get a missing document. It was the time that passed before anyone took the next action. A small problem with a referral could turn into a very long delay.</p></div>
+<div class="article" style="margin-top:24px"><h3>We could predict how late a referral would be.</h3><p>In the actual project, we were able to calculate reliable probabilities of how many days late work would finish using three pieces of information together:</p></div>
+<div class="tri"><article class="card"><h3>Where is the work?</h3><p>Which step in the referral process has it reached?</p></article><article class="card"><h3>Is anything missing?</h3><p>Does the referral have any missing or incomplete information?</p></article><article class="card"><h3>How long has it sat untouched?</h3><p>How many days have passed since anyone last worked on it?</p></article></div>
+<div class="article" style="margin-top:20px"><p>We could use the three together to estimate the chance of a referral being late by a given number of days. That was far more useful than knowing how many open referrals the team had. It gave management a way to identify work at risk <em>before</em> it missed its target.</p><p>Instead of waiting until the end of the month to find out how badly the business had performed, managers could see where they needed to act today.</p></div>
+</section>
+
+<section id="intervention"><p class="eyebrow">Leading the change</p><h2>The answer wasn't more people.</h2><p class="section-lead">The analysis pointed to how work was managed. I recommended a simple change in management practice and led its implementation across the operation: give every item of work an owner, then review work that was falling behind every morning.</p>
+<div class="dual"><article class="card"><h3>Give every task an owner.</h3><p>Each morning, the queue owner or manager made sure team members claimed every unclaimed task in their queue. Nothing was left sitting without an owner.</p></article><article class="card"><h3>Review overdue work together.</h3><p>The manager and team discussed every task that had reached or passed its target turnaround time. What was holding it up, and what needed to happen next?</p></article></div>
+<div class="article" style="margin-top:23px"><p>There may still be missing information. There may still be a wait for an outside response. But those are very different from work sitting untouched because no one has taken responsibility for it.</p><p><strong>I used technology to discover the problem. I worked with the company to change how people managed the work.</strong></p><h3 style="margin-top:24px">See why that distinction matters.</h3><p>In the example below, two teams work on a referral at the same time. One gathers information; the other checks eligibility. A patient cannot move forward until both teams finish. Incomplete referrals wait before the information team picks them up, then may need a response from outside the company. Try reducing that initial wait from 14 days to one day to see what a daily ownership review might change.</p></div>
+<div class="lab"><div class="lab-head"><div><h3>What happens when someone takes ownership sooner?</h3><p>Compare improving the incoming information, getting replies faster, and having someone pick up work sooner. The table and charts compare your settings with the fixed starting point using the same 48 made-up referrals.</p></div><span class="pill">Scenario, not forecast</span></div><div class="scenario-controls">
+<div class="scenario-settings-head"><div><h4>Before and after: change the starting settings</h4><p>Before stays fixed. After changes as you move the sliders.</p></div><button id="resetScenario" type="button">Reset to starting point</button></div>
+<div class="controls">
+<div class="field"><label for="incomplete">Incomplete referrals</label><div class="scenario-values"><div><span>Before (fixed)</span><strong>40%</strong></div><div class="your-setting"><span>After (your choice)</span><output id="incompleteVal" for="incomplete">40%</output></div></div><input id="incomplete" type="range" min="0" max="80" value="40" step="5" aria-label="Incomplete referrals, starting point 40 percent"></div>
+<div class="field"><label for="response">Time to get a response</label><div class="scenario-values"><div><span>Before (fixed)</span><strong>24 h</strong></div><div class="your-setting"><span>After (your choice)</span><output id="responseVal" for="response">24 h</output></div></div><input id="response" type="range" min="4" max="48" value="24" step="4" aria-label="Time to get a response, starting point 24 hours"></div>
+<div class="field"><label for="untouched">Days incomplete work sits untouched</label><div class="scenario-values"><div><span>Before (fixed)</span><strong>14 days</strong></div><div class="your-setting"><span>After (your choice)</span><output id="untouchedVal" for="untouched">14 days</output></div></div><input id="untouched" type="range" min="0" max="28" value="14" step="1" aria-label="Days incomplete work sits untouched, starting point 14 days"></div>
+</div>
+<p class="scenario-fixed">Both teams have two staff members in both scenarios. The 14-day starting setting illustrates the pattern described above; the other settings are made up. This is not a replay of real referrals.</p>
+</div>
+<div class="body"><div class="lab-grid"><div><p class="figure-title">How the changes affect the business</p><p class="caption">Before uses the fixed settings above. After uses your slider settings. The incomplete-referral row shows the actual share of the 48 example referrals, so it may differ slightly from the slider setting.</p><div class="scroll"><table class="metrics-table"><thead><tr><th>Measure</th><th class="num">Before</th><th class="num">After change</th><th class="num">Change</th></tr></thead><tbody id="simMetrics"></tbody></table></div><p class="caption">Ready means both teams have finished. It does not mean a patient has started treatment. Staff work hours do not include the cost of the new management practice. The seven-day target is an example, not the actual company target.</p></div><div><p class="figure-title">Where the information team spends time</p><p class="caption">Average days per referral: time sitting untouched, time waiting for an available staff member, time spent working, and time waiting for a reply. The eligibility team works at the same time, so we do not add its time here.</p><div class="chart" id="timeBreakdown"></div><div class="divider"></div><p class="figure-title">How long until the patient is ready?</p><p class="caption">The middle case (median) and the time within which about 90% of cases are ready, in days.</p><div class="chart" id="leadComparison"></div></div></div><div class="note" id="simInterpretation">—</div><details class="disclosure"><summary>How the simulation works</summary><p>The simulation uses the same 48 synthetic arrivals in both scenarios. A referral enters two parallel branches. For an incomplete case, the information task is held untouched for the chosen number of days, then enters the normal worker queue. It returns once after an external response delay. Both branches use two workers; tasks are assigned in ready-time order. This simplified model treats the initial hold as fixed, not a measured distribution. It has no calendar, cancellation, patient priorities or commercial model.</p><pre class="code" id="simCode"></pre><p>This example lets us test a possible change. It is not based on a real company's data, so it cannot tell us how much a real company would save.</p></details></div>
+<p class="lab-note">These are example results, not actual business outcomes. Test changes in the real operation, track costs, and check for unintended effects.</p></div>
+</section>
+
+<section id="results"><p class="eyebrow">Business results</p><h2>What happened in the first month?</h2><p class="section-lead">Following the implementation of the program, turnaround time dropped from more than 30 days to around 15 days. The company was also in the middle of an EMR conversion.</p>
+<div class="dual"><article class="card outcome-card"><h3>Turnaround time</h3><div class="outcome-compare"><div><span>Before</span><strong>30+ days</strong></div><span class="outcome-to">to</span><div><span>First month after</span><strong>~15 days</strong></div></div><p>Roughly half the turnaround time.</p></article><article class="card outcome-card"><h3>Monthly revenue</h3><div class="outcome-compare"><div><span>Increase over previous months</span><strong>~$3M</strong></div></div><p>The largest single month of revenue in the company's history.</p></article></div>
+<div class="article" style="margin-top:24px"><p>These were the business results that mattered. The objective was not to build a new report or demonstrate an interesting use of AI. It was to get work moving, help the business serve its patients and improve revenue.</p><p><strong>The lesson for me: before investing in more people or more technology, understand what is actually holding the business back.</strong></p></div>
+<div class="note"><strong>About these results:</strong> These are approximate, reported first-month business outcomes, not figures produced by the simulation. The EMR conversion was happening at the same time; this before-and-after comparison does not isolate how much of the revenue increase came from the management change alone. No confidential financial statements or patient data are included.</div>
+</section>
+
+<section id="governance"><p class="eyebrow">Putting it to work</p><h2>Build a model people can trust.</h2><p class="section-lead">A leader should be able to ask why the system recommends a change. We need to show the evidence behind the answer and make sure someone else can check our work.</p>
+<div class="tri"><article class="card"><h3>Check the evidence</h3><p>Check whether the records match up, the timing is right and anything is missing. Ask the people who do the work whether our picture matches what they see.</p></article><article class="card"><h3>Check the findings</h3><p>Try other ways to model the data. See whether the patterns hold up on new cases and across teams. A name given to a pattern does not prove its cause.</p></article><article class="card"><h3>Check the results</h3><p>Agree on the goal, the costs and limits before making a change. Measure whether things get better and whether any new problems appear.</p></article></div>
+<div class="article" style="margin-top:23px"><p>In healthcare, speed is not the only goal. Patient privacy, safety and human oversight matter. Leaders must be able to see how decisions were made and remain accountable for those decisions.</p><p>The same kind of problem exists in other businesses. An order can be marked Active while it waits for inventory. A machine can appear fine while a fault is building up. An AI team can look busy while waiting for someone else to finish. The evidence will be different, but the way we investigate it is the same.</p></div>
+<div class="dual"><article class="card"><h3>Business application</h3><p>Find out whether the business needs new technology, a better process or more people. Judge the decision by business results, not by how much technology was used.</p></article><article class="card"><h3>Scientific application</h3><p>The same approach can help us study how other systems behave over time. My <a href="https://odinhaus.github.io/motion-analysis-showcase/">motion-analysis case study</a> looks at measurement and behavior in a research setting.</p></article></div>
+</section><div class="closing"><p class="eyebrow">Operational State Intelligence</p><h2>The objective isn't more data. It's a better understanding of how the system behaves.</h2><p>The value comes from making better decisions: what to fix, what to measure, what not to assume, and how to tell whether the fix worked.</p></div>
+<footer class="footer"><span>Bill Blondin · Engineering portfolio</span><a href="https://github.com/odinhaus">GitHub profile</a></footer>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id), val=id=>+$(id).value, set=(id,v)=>$(id).textContent=v;
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+const fmt=(x,d=1)=>Number(x).toFixed(d), pct=(x,d=0)=>fmt(100*x,d)+"%";
+const e=(text,kind,request=null)=>({text,kind,request});
+const exampleCases=[
+ {name:"Referral 1",days:[
+  [e("Initial referral reviewed","progress")],
+  [e("Eligibility verified","progress")],
+  [e("Request sent for a missing document","request","D1")],
+  [e("Phone follow-up; no response recorded","admin")],
+  [e("Second follow-up; still awaiting document","admin")],
+  [e("Status note: response still outstanding","admin")],
+  [e("Requested document received","response","D1")],
+  [e("Received information verified","progress")]
+ ]},
+ {name:"Referral 2",days:[
+  [e("Initial referral reviewed","progress")],
+  [e("Supporting-information request sent","request","D2")],
+  [e("Outreach attempt; no response recorded","admin")],
+  [e("Follow-up; information still outstanding","admin")],
+  [e("Requested information received","response","D2")],
+  [e("Order information verified","progress")],
+  [e("Eligibility confirmed","progress")],
+  [e("Readiness checklist completed","progress")]
+ ]},
+ {name:"Referral 3",days:[
+  [e("Initial referral reviewed","progress")],
+  [e("Information verified","progress")],
+  [e("Assigned queue updated; no advancement recorded","admin")],
+  [e("Routine case note; no prerequisite resolved","admin")],
+  [e("Reminder recorded; no advancement recorded","admin")],
+  [e("Internal review completed","progress")],
+  [e("Eligibility confirmed","progress")],
+  [e("Readiness checklist completed","progress")]
+ ]},
+ {name:"Referral 4",days:[
+  [e("Initial referral reviewed","progress")],
+  [e("Order information verified","progress")],
+  [e("Eligibility confirmed","progress")],
+  [e("Routine status update; no advancement recorded","admin")],
+  [e("Owner reminder recorded","admin")],
+  [e("Routine follow-up; no advancement recorded","admin")],
+  [e("Remaining internal check completed","progress")],
+  [e("Readiness checklist completed","progress")]
+ ]}
+];
+const squared=(a,b)=>a.reduce((s,x,i)=>s+(x-b[i])**2,0);
+function deriveDaily(spec){
+ const pending=new Set();let lastProgress=null;
+ return spec.days.map((events,i)=>{
+  const day=i+1,progress=events.some(x=>x.kind==="progress"||x.kind==="response"),admin=events.some(x=>x.kind==="request"||x.kind==="admin");
+  for(const event of events){if(event.kind==="request")pending.add(event.request);if(event.kind==="response")pending.delete(event.request)}
+  if(progress)lastProgress=day;
+  const elapsed=lastProgress===null?null:day-lastProgress;
+  // All four illustrative histories start with an admitted progress record.
+  // The fixture deliberately has no unknown day; a real model would preserve missingness.
+  if(elapsed===null)throw Error("Example needs an admitted progress event before measuring elapsed time");
+  const raw=[progress?1:0,pending.size?1:0,admin?1:0,elapsed];
+  return {day,events,raw,z:[raw[0],raw[1],raw[2],Math.min(elapsed/4,1)],status:"Active"};
+ })
+}
+const center=rows=>rows[0].map((_,i)=>mean(rows.map(r=>r[i])));
+function segmentDays(rows,penalty=1){
+ const z=rows.map(r=>r.z),n=z.length,dp=Array(n+1).fill(Infinity),prior=Array(n+1).fill(-1);dp[0]=0;
+ for(let end=1;end<=n;end++)for(let start=0;start<end;start++){
+  const slice=z.slice(start,end),c=center(slice),cost=slice.reduce((s,v)=>s+squared(v,c),0);
+  const score=dp[start]+cost+(start===0?0:penalty);
+  if(score<dp[end]-1e-10){dp[end]=score;prior[end]=start}
+ }
+ const parts=[];for(let end=n;end>0;){const start=prior[end],sample=rows.slice(start,end);parts.unshift({start:start+1,end,length:end-start,profile:center(sample.map(r=>r.z)),days:sample});end=start}
+ return parts;
+}
+function findRecurringPatterns(cases,threshold=.25){
+ const patterns=[];
+ for(const spec of cases)for(const ep of spec.episodes){
+  let best=null,d=Infinity;
+  for(const p of patterns){const dist=squared(ep.profile,p.center);if(dist<d){best=p;d=dist}}
+  if(!best||d>threshold**2+1e-10){best={id:patterns.length,episodes:[],center:ep.profile.slice()};patterns.push(best)}
+  best.episodes.push({case:spec.name,start:ep.start,end:ep.end,days:ep.days,profile:ep.profile});
+  best.center=center(best.episodes.map(x=>x.profile));ep.pattern=best.id;
+ }
+ return patterns;
+}
+function namePattern(p){
+ const [progress,open,admin]=p.center;
+ if(progress>=.75&&open<=.25)return {name:"Work is moving forward",short:"Advancing",color:"#6eae93",bg:"#e3efe5",ink:"#285f4d",meaning:"Work is moving forward. Keep an eye on it, but do not treat the Active status alone as a problem."};
+ if(progress<=.25&&open>=.75)return {name:"Waiting for information",short:"External wait",color:"#d7b36b",bg:"#f8eed8",ink:"#825b24",meaning:"Work appears to be waiting for something needed from outside the team. Find out what is missing and how to get the case moving when it arrives."};
+ if(progress<=.25&&open<=.25&&admin>=.75)return {name:"Busy, but not moving forward",short:"Active-static",color:"#cb9281",bg:"#f3e5df",ink:"#884a39",meaning:"There are calls or updates, but no recorded progress and no visible request for missing information. Find out who owns the next step and what is holding it up. The lack of a request record does not prove the problem is internal."};
+ return {name:"Pattern needs more investigation",short:"Uninterpreted",color:"#a6aeb5",bg:"#e8ebed",ink:"#42565e",meaning:"We need to examine the evidence before we can give this pattern a name."};
+}
+const worked=exampleCases.map(x=>{const days=deriveDaily(x);return {...x,measurements:days,episodes:segmentDays(days)}});
+const recurring=findRecurringPatterns(worked);
+for(const p of recurring){p.interpretation=namePattern(p);p.allDays=p.episodes.flatMap(x=>x.days)}
+function renderWorked(){
+ const a=worked[0],tb=$("workedRecords");tb.replaceChildren();
+ for(const d of a.measurements){
+  const row=document.createElement("tr");
+  const values=[String(d.day),d.events.map(x=>x.text).join("; "),d.raw[0]?"Yes":"No",d.raw[1]?"Yes":"No",d.raw[2]?"Yes":"No",String(d.raw[3])];
+  values.forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;if(i===2&&d.raw[0])td.className="e-progress";if(i===3&&d.raw[1])td.className="e-wait";if(i===4&&d.raw[2])td.className="e-admin";td.classList.toggle("num",i===5);row.append(td)});tb.append(row)
+ }
+ const axis=container=>{const r=document.createElement("div"),lab=document.createElement("span"),days=document.createElement("div");r.className="worked-row";days.className="worked-days";lab.textContent="Active day";for(let n=1;n<=8;n++){const s=document.createElement("span");s.textContent=n;days.append(s)}r.append(lab,days);container.append(r)};
+ const addTrack=(container,label,parts,usePattern)=>{
+  const r=document.createElement("div"),name=document.createElement("strong"),track=document.createElement("div");r.className="worked-row";name.textContent=label;track.className="worked-track";
+  for(const [i,ep] of parts.entries()){
+   const d=document.createElement("div"),p=recurring[ep.pattern]?.interpretation;
+   d.className="worked-episode";d.style.gridColumn=ep.start+" / span "+ep.length;
+   d.style.background=usePattern?p.bg:["#dcece2","#e7e8db","#dcece2"][i%3];
+   d.style.color=usePattern?p.ink:"#3d5850";d.style.borderColor=usePattern?p.color:"#a6bfb1";
+   d.textContent=ep.length===1?"1d":ep.length+" days";
+   d.title="Days "+ep.start+"–"+ep.end+(usePattern?": "+p.name:": detected interval "+(i+1));d.setAttribute("aria-label",d.title);track.append(d)
+  }
+  r.append(name,track);container.append(r)
+ };
+ const timeline=$("workedTimeline");timeline.replaceChildren();axis(timeline);addTrack(timeline,a.name,a.episodes,false);
+ const details=$("workedIntervals");details.replaceChildren();
+ for(const ep of a.episodes){
+  const card=document.createElement("article"),h=document.createElement("strong"),body=document.createElement("p");
+  h.textContent=(ep.start===ep.end?"Day "+ep.start:"Days "+ep.start+"–"+ep.end)+" · "+ep.length+" day"+(ep.length===1?"":"s");
+  const progressDays=ep.days.filter(x=>x.raw[0]).length,requestDays=ep.days.filter(x=>x.raw[1]).length,adminDays=ep.days.filter(x=>x.raw[2]).length;
+  body.textContent=progressDays+" day"+(progressDays===1?"":"s")+" with progress, "+requestDays+" waiting for a response, "+adminDays+" with calls or updates.";
+  card.append(h,body);details.append(card)
+ }
+ const tracks=$("recurringTimeline");tracks.replaceChildren();axis(tracks);for(const spec of worked)addTrack(tracks,spec.name,spec.episodes,true);
+ const leg=$("workedLegend");leg.replaceChildren();const profiles=$("recurringProfiles");profiles.replaceChildren();
+ for(const p of recurring){
+  const {name,color,meaning}=p.interpretation,tag=document.createElement("span"),sw=document.createElement("i");sw.className="swatch";sw.style.background=color;tag.append(sw,document.createTextNode(name));leg.append(tag);
+  const article=document.createElement("article"),title=document.createElement("h3"),numbers=document.createElement("p"),text=document.createElement("p"),detail=document.createElement("p");
+  article.className="profile-card";article.style.borderTopColor=color;title.textContent=name;numbers.className="profile-count";
+  const total=p.allDays.length; const counts=[0,1,2].map(i=>p.allDays.filter(x=>x.raw[i]).length);
+  numbers.textContent=p.episodes.length+" period"+(p.episodes.length===1?"":"s")+" · "+total+" days across referrals";
+  text.textContent=counts[0]+" of "+total+" days showed progress. "+counts[1]+" days had an open request. "+counts[2]+" days had calls or updates.";
+  detail.className="caption";detail.textContent=meaning;article.append(title,numbers,text,detail);profiles.append(article)
+ }
+ const waiter=recurring.find(p=>p.interpretation.short==="External wait"),staller=recurring.find(p=>p.interpretation.short==="Active-static");
+ set("workedInsight",waiter&&staller?"Across the four examples, "+waiter.allDays.length+" days were spent waiting for information, and "+staller.allDays.length+" days involved activity without progress. The cases all took eight days, but they had different problems. They may need different fixes.":"These patterns may point to different problems. We still need to check what they mean.");
+}
+set("workedAlgorithm",`1. Evidence-to-measurement
+   In chronological order, for each observed day:
+     progress = material advancement or matched response observed
+     pending = an observed request without an observed matching response
+     administrative_activity = request, outreach or status-only event
+     elapsed = days since last observed progress
+     x = [progress, pending, administrative_activity, min(elapsed / 4, 1)]
+   Preserve missingness in a real implementation; this complete fixture starts
+   with observed progress. Do not use eventual readiness as a feature.
+
+2. Temporal segmentation
+   Find the partition of each sequence minimizing:
+     sum over intervals of sum ||x - interval_mean||²
+       + 1.0 * number_of_internal_boundaries
+   Evaluate all possible previous boundaries using dynamic programming.
+   This makes an additional boundary worthwhile only if it sufficiently
+   improves within-interval coherence. Units and penalty are illustrative.
+
+3. Identify repeating episode profiles
+   Summarize each computed interval by its mean feature vector.
+   Visit intervals in referral and chronological order.
+   Assign each to the nearest previously discovered profile if Euclidean
+   distance <= 0.25; otherwise create a new profile.
+   Update profile centroids as the mean of their episode profiles.
+   This deterministic, order-dependent toy procedure is not a validated
+   state-model selection method.
+
+4. Interpret after discovery
+   Inspect the numeric profile and supporting events.
+   Give it a candidate operational name only if the evidence is coherent.
+   Real work requires independent validation, temporal stability,
+   alternative modeling choices, and prospective outcome evaluation.`);
+$("exportWorked").addEventListener("click",()=>{
+ const obj={synthetic:true,allRecordedStatus:"Active during days 1–8; day 9 readiness excluded from the feature vectors",featureOrder:["materialProgress","outstandingExternalRequest","administrativeActivity","daysSinceProgress"],normalization:"Elapsed days divided by four and capped at one",boundaryPenalty:1,profileDistanceThreshold:.25,referrals:worked,patterns:recurring};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="osi-latent-state-worked-example.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+renderWorked();
+const scenarioCases=Array.from({length:48},(_,i)=>({
+ id:i,arrival:Math.floor(i/6)*6+(i%6)*.78,rank:((i*37+11)%97)/97,
+ first:1.6+((i*13+3)%9)*.18,second:1.0+((i*5+1)%7)*.18,
+ elig:1.8+((i*7+4)%11)*.15,responseMultiplier:.75+((i*17+6)%11)*.05
+}));
+function simulate(prob,response,untouchedDays){
+ const rows=scenarioCases.map(c=>({id:c.id,arrival:c.arrival,incomplete:c.rank<prob,untouched:c.rank<prob?untouchedDays*24:0,queue:0,work:0,external:0,infoEnd:NaN,eligEnd:NaN,eligQueue:0,eligWork:c.elig}));
+ const events=scenarioCases.map(c=>({id:c.id,ready:c.arrival+rows[c.id].untouched,duration:c.first,phase:0}));
+ const ends=[0,0],eligEnds=[0,0];
+ const nextWorker=pool=>pool.reduce((best,v,i)=>v<pool[best]?i:best,0);
+ for(const c of scenarioCases){
+  const slot=nextWorker(eligEnds),start=Math.max(eligEnds[slot],c.arrival);eligEnds[slot]=start+c.elig;
+  rows[c.id].eligQueue=start-c.arrival; rows[c.id].eligEnd=eligEnds[slot];
+ }
+ while(events.length){
+  events.sort((a,b)=>a.ready-b.ready||a.id-b.id||a.phase-b.phase);
+  const j=events.shift(),r=rows[j.id],c=scenarioCases[j.id],slot=nextWorker(ends),start=Math.max(j.ready,ends[slot]),end=start+j.duration;
+  ends[slot]=end;r.queue+=start-j.ready;r.work+=j.duration;
+  if(j.phase===0&&r.incomplete){r.external=response*c.responseMultiplier;events.push({id:j.id,ready:end+r.external,duration:c.second,phase:1})}
+  else r.infoEnd=end;
+ }
+ for(const r of rows){r.lead=Math.max(r.infoEnd,r.eligEnd)-r.arrival;r.longpole=r.infoEnd>=r.eligEnd?"info":"elig"}
+ const q=p=>{const sorted=rows.map(r=>r.lead).sort((a,b)=>a-b),pos=(sorted.length-1)*p,i=Math.floor(pos),f=pos-i;return sorted[i]+(sorted[Math.min(i+1,sorted.length-1)]-sorted[i])*f};
+ return {rows,rate:mean(rows.map(r=>r.incomplete?1:0)),median:q(.5),p90:q(.9),target:mean(rows.map(r=>r.lead<=7*24?1:0)),work:rows.reduce((s,r)=>s+r.work+r.eligWork,0),
+ untouched:mean(rows.map(r=>r.untouched)),queue:mean(rows.map(r=>r.queue)),handling:mean(rows.map(r=>r.work)),external:mean(rows.map(r=>r.external)),infoPole:mean(rows.map(r=>r.longpole==="info"?1:0))};
+}
+const baselineSettings=Object.freeze({incomplete:40,response:24,untouched:14});
+const baseline=simulate(baselineSettings.incomplete/100,baselineSettings.response,baselineSettings.untouched);
+const dayLabel=d=>d===1?"1 day":d+" days";
+function bars(container,base,scenario,mode){
+ const el=$(container);el.replaceChildren();
+ if(mode==="stack"){
+  const parts=[["Sitting untouched","untouched","#c98f7f"],["Waiting for staff","queue","#a2b2b0"],["Staff work","handling","#6eae93"],["Waiting for reply","external","#d7b36b"]];
+  const total=m=>parts.reduce((s,p)=>s+m[p[1]],0),max=Math.max(total(base),total(scenario),1);
+  for(const [name,m] of [["Before",base],["After change",scenario]]){
+   const r=document.createElement("div"),label=document.createElement("div"),l=document.createElement("span"),v=document.createElement("strong"),bar=document.createElement("div");
+   r.className="cmp-row";label.className="cmp-label";bar.className="countbar";l.textContent=name;v.textContent=fmt(total(m)/24,2)+" days";label.append(l,v);
+   for(const [n,k,c] of parts){const i=document.createElement("i");i.style.width=m[k]/max*100+"%";i.style.background=c;i.title=n+": "+fmt(m[k]/24,2)+" days";i.setAttribute("aria-label",i.title);bar.append(i)}
+   bar.style.gap="0";r.append(label,bar);el.append(r)
+  }
+  const legend=document.createElement("div");legend.className="mini-legend";
+  for(const [n,k,c] of parts){const span=document.createElement("span"),sw=document.createElement("i");sw.className="swatch";sw.style.background=c;span.append(sw,document.createTextNode(n));legend.append(span)}el.append(legend);
+  const detail=document.createElement("p");detail.className="caption";detail.textContent=parts.map(([n,k])=>n+": "+fmt(base[k]/24,2)+" → "+fmt(scenario[k]/24,2)+" days").join(" · ");el.append(detail);
+ }else{
+  const max=Math.max(base.p90,scenario.p90,1);
+  for(const [name,key] of [["Middle case (median)","median"],["Slower cases (90th percentile)","p90"]]){
+   const r=document.createElement("div"),head=document.createElement("strong");r.className="cmp-row";head.textContent=name;r.append(head);
+   for(const [label,m,color] of [["Before",base,"#a2b2b0"],["After change",scenario,"#6eae93"]]){
+    const l=document.createElement("div"),a=document.createElement("span"),v=document.createElement("strong"),bar=document.createElement("div"),i=document.createElement("i");
+    l.className="cmp-label";a.textContent=label;v.textContent=fmt(m[key]/24,2)+" days";l.append(a,v);bar.className="cmp-bar";i.style.width=m[key]/max*100+"%";i.style.background=color;bar.append(i);r.append(l,bar);
+   }el.append(r)
+  }
+ }
+}
+function renderSim(){
+ const prob=val("incomplete")/100,response=val("response"),untouched=val("untouched"),sc=simulate(prob,response,untouched);
+ set("incompleteVal",pct(prob));set("responseVal",response+" h");set("untouchedVal",dayLabel(untouched));
+ const metrics=[
+  ["Incomplete referrals","rate","pct"],["Average time sitting untouched","untouched","days"],["Middle-case time (median)","median","days"],["Slow-case time (90th percentile)","p90","days"],["Ready within seven days","target","pct"],["Total staff work","work","hours"],["Information team finishes last or ties","infoPole","pct"]
+ ];
+ const t=$("simMetrics");t.replaceChildren();
+ const format=(v,type)=>type==="pct"?pct(v,1):type==="days"?fmt(v/24,2)+" d":fmt(v,1)+" h";
+ const delta=(v,type)=>{if(Math.abs(v)<1e-9)return type==="pct"?"0.0 pp":type==="days"?"0.00 d":"0.0 h";return (v>=0?"+":"−")+(type==="pct"?fmt(Math.abs(v)*100,1)+" pp":type==="days"?fmt(Math.abs(v)/24,2)+" d":fmt(Math.abs(v),1)+" h")};
+ for(const [label,key,kind] of metrics){const r=document.createElement("tr");for(const [i,s] of [label,format(baseline[key],kind),format(sc[key],kind),delta(sc[key]-baseline[key],kind)].entries()){const td=document.createElement("td");td.textContent=s;if(i)td.className="num";r.append(td)}t.append(r)}
+ bars("timeBreakdown",baseline,sc,"stack");bars("leadComparison",baseline,sc,"pair");
+ const effect=(sc.p90-baseline.p90)/24,idleChange=(sc.untouched-baseline.untouched)/24;
+ set("simInterpretation","In this example, average time sitting untouched "+(Math.abs(idleChange)<.005?"stays the same":(idleChange<0?"falls":"rises")+" by "+fmt(Math.abs(idleChange),2)+" days")+". The time for the slower cases "+(Math.abs(effect)<.005?"stays the same":(effect<0?"falls":"rises")+" by "+fmt(Math.abs(effect),2)+" days")+". The staff count has not changed. These are example results, not a measured outcome or forecast.");
+ window.osiScenarioResult=sc;
+}
+for(const id of ["incomplete","response","untouched"])$(id).addEventListener("input",renderSim);
+$("resetScenario").addEventListener("click",()=>{for(const [id,value] of Object.entries(baselineSettings))$(id).value=value;renderSim()});
+set("simCode",`Generate 48 fixed cases with deterministic arrivals and characteristics.
+For each case:
+  incomplete = case.fixed_rank < scenario_incomplete_probability
+  release information validation into its queue immediately if complete,
+  otherwise hold untouched for scenario_untouched_days * 24 hours.
+  eligibility enters a separate FIFO queue immediately.
+  after information validation:
+    if incomplete:
+      wait externally for scenario_response_time * case.factor
+      re-enter information FIFO for one follow-up task.
+    else: finish information.
+  readiness_time = max(information_end, eligibility_end)
+  lead_time = readiness_time - arrival_time
+
+For each FIFO task:
+  choose the earliest available worker in that pool
+  start = max(task_ready_time, worker_available_time)
+  queue delay = start - task_ready_time
+  update worker availability = start + task_duration
+
+Report median, interpolated 90th percentile, share ready within seven days,
+untouched time, external wait, work and queue duration, and total internal work.
+Change only scenario inputs; reuse the same case characteristics.`);
+renderSim();
+</script></body></html>
